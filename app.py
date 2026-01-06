@@ -7,6 +7,8 @@ from openai import AsyncAzureOpenAI
 load_dotenv(override=True)
 API_KEY = os.getenv("AZURE_OPENAI_API_KEY")
 ENDPOINT = os.getenv("AZURE_OPENAI_ENDPOINT")
+if not API_KEY or not ENDPOINT:
+    raise EnvironmentError("Missing required Azure OpenAI environment variables. Please set AZURE_OPENAI_API_KEY and AZURE_OPENAI_ENDPOINT.")
 DEPLOYMENT_NAME = os.getenv("AZURE_OPENAI_DEPLOYMENT_NAME", "gpt-4")  # Your deployment name
 API_VERSION = os.getenv("AZURE_OPENAI_API_VERSION", "2025-01-01-preview")
 
